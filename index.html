@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Syro Awards</title>
+<meta name="description" content="The Syro Awards 2026: the community's best, picked by you.">
+<link rel="icon" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500&family=DM+Sans:wght@400;500;700&family=Josefin+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=6">
+<style>
+.hero{text-align:center;padding:clamp(48px,7vw,96px) 0 clamp(40px,5vw,64px);background:radial-gradient(50% 60% at 50% 38%,rgba(239,127,224,.09),transparent 70%)}
+.edition{color:var(--mute)}
+.lockup{display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,52px);margin-top:clamp(28px,4vw,44px)}
+.mark{width:clamp(112px,15vw,178px);aspect-ratio:1;border-radius:22px;box-shadow:0 0 0 4px #0b0f17,0 0 70px var(--glow)}
+.lockup h1{display:flex;flex-direction:column;align-items:center}
+.lockup .the{font:400 clamp(16px,1.8vw,21px)/1 "Josefin Sans","Century Gothic",sans-serif;letter-spacing:.5em;margin-right:-.5em;color:var(--ac);text-transform:uppercase}
+.lockup .name{font-weight:300;font-size:clamp(76px,11vw,132px);letter-spacing:.06em;margin-right:-.06em;line-height:1;margin-top:6px}
+.lockup .aw{font-weight:300;font-size:clamp(28px,3.6vw,44px);letter-spacing:.52em;margin-right:-.52em;color:var(--ac);text-transform:uppercase;line-height:1}
+.creator{color:#aebdce;font-size:14px;margin-top:clamp(24px,3vw,36px)}
+.creator b{color:var(--ink)}
+.slogan{font-size:clamp(25px,2.6vw,32px);color:var(--soft);text-transform:uppercase;letter-spacing:.03em;margin-top:20px}
+.stat{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(352px,100%);margin:22px auto 0;padding:14px 8px 12px;border-top:1px solid rgba(239,127,224,.5);border-bottom:1px solid rgba(239,127,224,.5);text-decoration:none;font:400 16px/1 "Josefin Sans","Century Gothic",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.stat:hover{background:rgba(239,127,224,.06)}
+.dia{font:26px/1 Georgia,serif;color:var(--ac)}
+.stnote{color:#a8afb8;font-size:14px;margin-top:12px}
+.watch{width:min(452px,100%);margin:30px auto 0;padding:22px 20px;border:1px solid rgba(239,127,224,.3);border-radius:4px;background:linear-gradient(180deg,rgba(239,127,224,.08),rgba(239,127,224,.02)),#141b2a}
+.watch .caps{color:var(--acl)}
+.when{font:400 clamp(26px,3vw,32px)/1.1 "Barlow Condensed","Arial Narrow",sans-serif;margin-top:10px}
+.links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:16px}
+.links a{min-height:44px;padding:2px 18px 0;font-size:12px}
+.scroll{display:inline-flex;align-items:center;min-height:44px;margin-top:26px;color:var(--mute);text-decoration:none;font-size:11px}
+.scroll:hover{color:var(--ink)}
+.band{padding:clamp(48px,6vw,88px) 0}
+.eyebrow{color:var(--acl)}
+.band h2{font-size:clamp(36px,4vw,46px);margin-top:10px}
+.sub{color:var(--mute);margin-top:8px;max-width:60ch}
+.cast{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;margin-top:30px;padding:24px clamp(18px,3vw,32px);border:1px solid rgba(239,127,224,.45);border-radius:6px;background:linear-gradient(90deg,rgba(239,127,224,.12),rgba(239,127,224,.03) 70%),#141b2a}
+.cast h3{font-size:clamp(30px,3.2vw,38px);text-transform:uppercase;letter-spacing:.04em}
+.cast p{color:var(--soft);margin-top:4px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,262px),1fr));gap:14px;margin-top:22px}
+.cat{position:relative;display:block;padding:20px 48px 22px 20px;border:1px solid var(--line);border-radius:6px;background:var(--card);text-decoration:none;transition:border-color .2s,background .2s}
+.cat:hover{border-color:rgba(239,127,224,.55);background:#1c2436}
+.cat .caps{font-size:11px;color:var(--ac);letter-spacing:.14em}
+.cat h3{font-size:27px;margin-top:10px}
+.cat p{color:var(--mute);font-size:15px;margin-top:6px}
+.cat .go{position:absolute;top:16px;right:18px;color:var(--mute)}
+.how{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.step{padding:22px 20px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.step.now{border-color:rgba(239,127,224,.6);box-shadow:0 0 30px rgba(239,127,224,.12)}
+.step .caps{color:var(--mute);font-size:12px}
+.step.now .caps{color:var(--ac)}
+.step h3{font-size:26px;margin-top:10px}
+.step p{color:var(--mute);font-size:15px;margin-top:6px}
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-weight:500;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"◇";color:var(--ac);font-family:Georgia,serif}
+details[open] summary::after{content:"◆"}
+details p{color:var(--mute);padding-bottom:18px;max-width:62ch}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}.faq{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.lockup{flex-direction:column;gap:22px}.cast .btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<div class="demo" id="demo" hidden>Preview mode: votes aren't sent anywhere until the vote form is connected.</div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="The Syro Awards, home"><img src="logo.webp" alt=""><span>The Syro<b>Awards</b></span></a>
+    <nav class="menu" aria-label="Main">
+      <a class="on" href="index.html">Home</a>
+      <a href="vote.html" id="navVote">Cast your ballot</a>
+      <a href="#categories">Categories</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero lines">
+    <div class="wrap">
+      <p class="caps edition">Community awards / 2026</p>
+      <div class="lockup">
+        <img class="mark" src="logo.webp" alt="Syro Kits logo">
+        <h1><span class="the">The</span><span class="name">SYRO</span><span class="aw">Awards</span></h1>
+      </div>
+      <p class="creator" id="creator">Created by <b id="creatorName"></b></p>
+      <h2 class="slogan">The community's best. Picked by you.</h2>
+      <a class="stat" href="vote.html"><span class="dia">◇</span><span id="stLabel">Voting open</span><span class="dia">◇</span></a>
+      <p class="stnote" id="stNote">Cast your ballot now. You can skip any category.</p>
+      <div class="watch">
+        <p class="caps">Watch the awards live</p>
+        <p class="when" id="when">Date coming soon</p>
+        <div class="links" id="liveLinks"></div>
+      </div>
+      <a class="scroll caps" href="#categories">See the categories ↓</a>
+    </div>
+  </section>
+
+  <section class="band" id="categories">
+    <div class="wrap">
+      <p class="caps eyebrow">The categories</p>
+      <h2>The awards lineup</h2>
+      <p class="sub" id="catSub">Every award up for grabs this year. Ready to pick your winners?</p>
+      <div class="cast" id="cast">
+        <div>
+          <h3 id="castTitle">Cast your ballot</h3>
+          <p id="castText">Vote for your favourites, one category at a time. You can also vote for people other than the nominees.</p>
+        </div>
+        <a class="btn fill" href="vote.html" id="castBtn">Cast your ballot ↗</a>
+      </div>
+      <div class="cats" id="cats"></div>
+    </div>
+  </section>
+
+  <section class="band how" id="how">
+    <div class="wrap">
+      <p class="caps eyebrow">The process</p>
+      <h2>Here's how it works.</h2>
+      <div class="steps" id="steps"></div>
+    </div>
+  </section>
+
+  <section class="band" id="faq">
+    <div class="wrap faq">
+      <div>
+        <p class="caps eyebrow">FAQ</p>
+        <h2>Questions</h2>
+        <p class="sub">Everything about voting in the Syro Awards.</p>
+      </div>
+      <div id="faqList"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="fbrand" href="index.html">The Syro Awards</a>
+      <p>Celebrating the creators, players and moments of the community.</p>
+    </div>
+    <p class="caps">© 2026 The Syro Awards <i>◆</i> <span id="footCreator">A community event</span></p>
+  </div>
+</footer>
+
+<script src="config.js?v=6"></script>
+<script>
+{
+const C = window.SYRO || {cats: []};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const phase = ["nominations","voting","closed"].includes(C.phase) ? C.phase : "voting";
+
+if (C.creator) { $("#creatorName").textContent = C.creator; $("#footCreator").textContent = "Made by " + C.creator; }
+else $("#creator").hidden = true;
+if (C.showDate) $("#when").textContent = C.showDate;
+const live = [["Twitch", C.twitch], ["YouTube", C.youtube]].filter(l => /^https:\/\//.test(l[1] || ""));
+$("#liveLinks").innerHTML = live.length
+  ? live.map(l => `<a class="btn" href="${esc(l[1])}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join("")
+  : `<span class="stnote" style="margin:0">Stream links coming soon</span>`;
+$("#demo").hidden = !!(C.form && C.form.id) || phase === "closed";
+
+const ST = {
+  nominations: ["Nominations open", "Send in your nominations. You can skip any category.", "Send your nominations", "Name your picks for each award, one category at a time."],
+  voting: ["Voting open", "Cast your ballot now. You can skip any category.", "Cast your ballot", "Vote for your favourites, one category at a time. You can also vote for people other than the nominees."],
+  closed: ["Voting closed", "Voting is closed. Thanks to everyone who voted.", "Voting has closed", "Thanks to everyone who voted. Watch the awards live to find out who won."]
+};
+const s = ST[phase];
+$("#stLabel").textContent = s[0];
+$("#stNote").textContent = s[1];
+$("#castTitle").textContent = s[2];
+$("#castText").textContent = s[3];
+$("#navVote").textContent = phase === "closed" ? "Voting closed" : s[2];
+$("#castBtn").textContent = phase === "closed" ? "View the ballot ↗" : s[2] + " ↗";
+
+$("#cats").innerHTML = C.cats.map(c => `<a class="cat" href="vote.html#${esc(c.id)}"><span class="caps">${esc(c.group)}</span><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p><span class="go" aria-hidden="true">↗</span></a>`).join("");
+
+const steps = [
+  ["Nominate", "Everyone sends in their picks for each award."],
+  ["Shortlist", "The most-named people in each category become the finalists."],
+  ["Vote", "The community votes and the winners are revealed live."]
+];
+const cur = {nominations: 0, voting: 2, closed: 3}[phase];
+$("#steps").innerHTML = steps.map((x, i) => {
+  const note = i < cur ? "Done" : i === cur ? "Open now" : "Coming up";
+  return `<div class="step${i === cur ? " now" : ""}"><p class="caps">0${i + 1} / ${note}</p><h3>${x[0]}</h3><p>${x[1]}</p></div>`;
+}).join("");
+
+const FAQ = [
+  ["Who can vote?", "Anyone in the Syro community. Send one ballot with your username so every person counts once."],
+  ["Do I have to vote in every category?", "No. Pick only the awards you care about and skip the rest."],
+  ["Can I change my vote?", "Yes. Send your ballot again before voting closes and your latest ballot is the one that counts."],
+  ["How are winners chosen?", "Nominations decide the finalists in each category, then the finalist with the most votes wins."],
+  ["When are the winners announced?", "At the live awards show. The date and stream links are at the top of this page."]
+];
+$("#faqList").innerHTML = FAQ.map((q, i) => `<details${i === 0 ? " open" : ""}><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("");
+}
+</script>
+</body>
+</html>
