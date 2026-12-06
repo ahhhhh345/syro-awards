@@ -209,7 +209,7 @@ const render = () => {
     $("#pickArea").innerHTML = `<p class="anyone"><span class="dia">◇</span>You can vote for people other than the nominees. Type their name in the box under the cards.</p><div class="noms" role="group" aria-label="Choose a nominee for ${esc(c.name)}">${c.nominees.map((n, k) => {
       const on = v === n.name;
       const faces = n.imgs && n.imgs.length ? n.imgs : n.img ? [n.img] : [];
-      const pic = faces.length ? faces.map(f => `<img src="${esc(f)}" alt="" width="96" height="96" loading="lazy">`).join("") : esc(initials(n.name));
+      const pic = faces.length ? faces.map(f => `<img src="${esc(f)}" alt="" width="96" height="96" decoding="async">`).join("") : esc(initials(n.name));
       return `<button type="button" class="nom" data-k="${k}" aria-pressed="${on}"${closed ? " disabled" : ""}><span class="pic${faces.length > 1 ? " pair" : faces.length ? " face" : ""}">${pic}</span><span class="tick"></span><span class="nm">${esc(n.name)}</span><span class="sel caps">${on ? "Selected" : "Select nominee"}</span></button>`;
     }).join("")}</div><div class="write other"><label for="pick">Someone else?</label><input class="inp" id="pick" maxlength="80" placeholder="${ph}"${closed ? " disabled" : ""}><small>Typing a name here replaces any nominee you picked above.</small></div>`;
     $("#pick").value = other;
